@@ -1,0 +1,79 @@
+{
+    "topic": "Retrieval-Augmented Generation (RAG)",
+    "abbreviation": "RAG",
+    "definition": "RAG is an AI technique that retrieves relevant information from external sources and provides it to a language model to help generate more grounded answers.",
+    "workflow": [
+        {
+            "step": 1,
+            "name": "Document Loading",
+            "description": "Load source documents such as PDFs, text files, websites, or DOCX files."
+        },
+        {
+            "step": 2,
+            "name": "Text Splitting",
+            "description": "Divide long documents into smaller chunks."
+        },
+        {
+            "step": 3,
+            "name": "Embedding",
+            "description": "Convert text chunks into numerical vector representations."
+        },
+        {
+            "step": 4,
+            "name": "Vector Storage",
+            "description": "Store embeddings in a vector database for similarity search."
+        },
+        {
+            "step": 5,
+            "name": "Retrieval",
+            "description": "Find chunks relevant to the user's question."
+        },
+        {
+            "step": 6,
+            "name": "Generation",
+            "description": "Provide retrieved context and the question to the LLM so it can generate an answer."
+        }
+    ],
+    "components": {
+        "document_loaders": [
+            "PyPDFLoader",
+            "TextLoader",
+            "CSVLoader",
+            "Docx2txtLoader"
+        ],
+        "text_splitters": [
+            "RecursiveCharacterTextSplitter",
+            "CharacterTextSplitter"
+        ],
+        "embedding_models": [
+            "OpenAI Embeddings",
+            "HuggingFace Embeddings"
+        ],
+        "vector_databases": [
+            "FAISS",
+            "Chroma",
+            "Pinecone"
+        ],
+        "language_models": [
+            "GPT",
+            "Llama"
+        ]
+    },
+    "example": {
+        "user_question": "What are the advantages of AI?",
+        "retrieved_context": "AI can automate repetitive tasks and analyze large amounts of data.",
+        "generated_answer": "AI can help automate repetitive tasks and analyze large amounts of information."
+    },
+    "benefits": [
+        "Can use information from private or specialized documents",
+        "May improve answer relevance",
+        "Can provide source context for answers",
+        "Documents can be updated without retraining the LLM"
+    ],
+    "limitations": [
+        "Retrieval may return irrelevant chunks",
+        "The LLM may still generate incorrect information",
+        "Quality depends on documents, chunking, embeddings, and retrieval",
+        "Sensitive documents require access controls"
+    ]
+}
